@@ -22,6 +22,10 @@ const PUBLIC_PATHS = [
   ["/status", "hourly", "0.5"],
   ["/status/history", "daily", "0.4"],
   ["/growth-and-impact", "monthly", "0.5"],
+  ["/ecosystem-policy", "monthly", "0.4"],
+  ["/privacy-policy", "monthly", "0.4"],
+  ["/terms-of-service", "monthly", "0.4"],
+  ["/data-protection", "monthly", "0.4"],
 ];
 
 const escapeXml = (value) =>

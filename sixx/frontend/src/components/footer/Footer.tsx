@@ -20,7 +20,7 @@ export default function Footer() {
           </div>
 
           {/* Navigation */}
-          <div className="grid grid-cols-2 gap-8 text-center md:text-left">
+          <div className="grid min-w-0 grid-cols-2 gap-x-5 gap-y-8 wrap-anywhere text-center md:gap-8 md:text-left">
             <div>
               <h4 className="font-semibold text-gray-900 mb-3">Company</h4>
               <ul className="space-y-2 text-gray-600">
@@ -76,30 +76,22 @@ export default function Footer() {
               <h4 className="font-semibold text-gray-900 mb-3">Ecosystem</h4>
               <ul className="space-y-2 text-gray-600">
                 <li>
-                  <Link to="/FourOFour" className="hover:text-red-600">
+                  <Link to="/aviation" className="hover:text-red-600">
                     Aviation
                   </Link>
                 </li>
                 <li>
-                  <Link to="/FourOFour" className="hover:text-red-600">
+                  <Link to="/entertainment" className="hover:text-red-600">
                     Entertainment
                   </Link>
                 </li>
+                {/** 
                 <li>
                   <Link to="/" className="hover:text-red-600">
-                    IaaS
+                    Advertise With Us
                   </Link>
                 </li>
-                <li>
-                  <Link to="/FourOFour" className="hover:text-red-600">
-                    PaaS
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/FourOFour" className="hover:text-red-600">
-                    SaaS
-                  </Link>
-                </li>
+                */}
                 <li>
                   <Link to="/status" className="hover:text-red-600">
                     Status
@@ -112,22 +104,22 @@ export default function Footer() {
               <h4 className="font-semibold text-gray-900 mb-3">Legal</h4>
               <ul className="space-y-2 text-gray-600">
                 <li>
-                  <Link to="/FourOFour" className="hover:text-red-600">
-                    Ecosystem policies
+                  <Link to="/ecosystem-policy" className="hover:text-red-600">
+                    Ecosystem Policy
                   </Link>
                 </li>
                 <li>
-                  <Link to="/FourOFour" className="hover:text-red-600">
+                  <Link to="/privacy-policy" className="hover:text-red-600">
                     Privacy Policy
                   </Link>
                 </li>
                 <li>
-                  <Link to="/FourOFour" className="hover:text-red-600">
+                  <Link to="/terms-of-service" className="hover:text-red-600">
                     Terms of Service
                   </Link>
                 </li>
                 <li>
-                  <Link to="/FourOFour" className="hover:text-red-600">
+                  <Link to="/data-protection" className="hover:text-red-600">
                     Data Protection
                   </Link>
                 </li>

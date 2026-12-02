@@ -6,6 +6,7 @@ import {
   Server,
   Layers3,
   CloudCog,
+  CirclePile,
 } from "lucide-react";
 
 export interface EcosystemArea {
@@ -25,7 +26,7 @@ export const ecosystemAreas: EcosystemArea[] = [
     description:
       "Technology built for the aviation ecosystem.",
     icon: Plane,
-    href: "/ecosystem/aviation",
+    href: "/aviation",
   },
   {
     id: "entertainment",
@@ -34,34 +35,20 @@ export const ecosystemAreas: EcosystemArea[] = [
     description:
       "Technology and platforms built within the entertainment ecosystem.",
     icon: Clapperboard,
-    href: "/ecosystem/entertainment",
+    href: "/entertainment",
   },
+  /** 
   {
-    id: "iaas",
-    name: "Infrastructure as a Service",
-    shortName: "IaaS",
+    id: "advertisement",
+    name: "Advertisement",
+    shortName: "Advertisement",
     description:
-      "Infrastructure-focused technology within the Fantome Technologies ecosystem.",
-    icon: Server,
-    href: "/ecosystem/iaas",
+      "Advertisement technology and platforms within the Fantome Technologies ecosystem.",
+    icon: CirclePile,
+    href: "/",
   },
-  {
-    id: "paas",
-    name: "Platform as a Service",
-    shortName: "PaaS",
-    description:
-      "Platform technology supporting the development and operation of products.",
-    icon: Layers3,
-    href: "/ecosystem/paas",
-  },
-  {
-    id: "saas",
-    name: "Software as a Service",
-    shortName: "SaaS",
-    description:
-      "Software products built and operated within the Fantome Technologies ecosystem.",
-    icon: CloudCog,
-    href: "/ecosystem/saas",
-  },
+  */
 ];
+
+
 

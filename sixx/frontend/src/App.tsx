@@ -19,6 +19,12 @@ import MakingADifferencePage from "./pages/marketing/pages/MakingADifferencePage
 import StatusPage from "./pages/marketing/pages/StatusPage";
 import StatusHistoryPage from "./pages/marketing/pages/StatusHistoryPage";
 import GrowthAndImpactPage from "./pages/marketing/pages/GrowthAndImpactPage";
+import EcosystemPolicyPage from "./pages/shared/EcosystemPolicyPage";
+import PrivacyPolicyPage from "./pages/shared/PrivacyPolicyPage";
+import TermsPage from "./pages/shared/TermsPage";
+import DataProtectionPolicy from "./pages/shared/DataProtectionPolicy";
+import AviationPage from "./pages/marketing/pages/AviationPage";
+import EntertainmentPage from "./pages/marketing/pages/EntertainmentPage";
 
 // Auth
 import LoginPage from "./pages/auth/LoginPage";
@@ -110,6 +116,12 @@ function App() {
         <Route path="/status" element={<StatusPage />} />
         <Route path="/status/history" element={<StatusHistoryPage />} />
         <Route path="/growth-and-impact" element={<GrowthAndImpactPage />} />
+        <Route path="/ecosystem-policy" element={<EcosystemPolicyPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms-of-service" element={<TermsPage />} />
+        <Route path="/data-protection" element={<DataProtectionPolicy />} />
+        <Route path="/aviation" element={<AviationPage />} />
+        <Route path="/entertainment" element={<EntertainmentPage />} />
 
         {/* ============================
             ADMIN ROUTES (Protected)
