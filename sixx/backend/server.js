@@ -26,7 +26,6 @@ import adminBlogAnalyticsRoutes from "./routes/adminBlogAnalyticsRoutes.js";
 import { startShiftReminderJob } from "./services/shiftReminderService.js";
 import { startBlogPublisher } from "./services/blogPublisherService.js";
 import { seedStatusPlatforms } from "./controllers/statusController.js";
-import { initializeBlogNewsletter } from "./controllers/newsletterController.js";
 import { backfillBlogSlugs } from "./services/blogSlugService.js";
 
 import { connectDB } from "./config/db.js";
@@ -88,7 +87,6 @@ async function startServer() {
 
   await backfillBlogSlugs();
   await seedStatusPlatforms();
-  await initializeBlogNewsletter();
 
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`✓ Server running on port ${PORT}`);

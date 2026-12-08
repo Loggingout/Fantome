@@ -1,5 +1,6 @@
 import { WebsiteAnalyticsEvent } from "../models/WebsiteAnalyticsEvent.js";
 import { isProductionAnalyticsSource } from "../utils/analyticsSource.js";
+import { buildDayparts, lastUtcDays } from "../utils/timeOfDay.js";
 
 const VALID_EVENT_TYPES = new Set(["visit", "duration", "platform_link_click"]);
 const INTERNAL_PATHS = ["/admin", "/employee", "/login"];
@@ -89,6 +90,33 @@ export async function getWebsiteAnalyticsSummary(req, res) {
       daily.set(key, row);
     }
 
+    const dailyClicks = new Map();
+    for (const event of linkClicks) {
+      const key = event.createdAt.toISOString().slice(0, 10);
+      dailyClicks.set(key, (dailyClicks.get(key) ?? 0) + 1);
+    }
+
+    const pageDaily = new Map();
+    for (const event of visits) {
+      const key = event.createdAt.toISOString().slice(0, 10);
+      const byDay = pageDaily.get(event.page) ?? new Map();
+      byDay.set(key, (byDay.get(key) ?? 0) + 1);
+      pageDaily.set(event.page, byDay);
+    }
+
+    const hourlyBuckets = Array.from({ length: 24 }, (_, hour) => ({ hour, visits: 0, sessions: new Set() }));
+    for (const event of visits) {
+      const bucket = hourlyBuckets[event.createdAt.getUTCHours()];
+      bucket.visits += 1;
+      bucket.sessions.add(event.sessionId);
+    }
+    const hourlyRows = hourlyBuckets.map(({ hour, visits: count, sessions }) => ({
+      hour,
+      visits: count,
+      uniqueVisitors: sessions.size,
+    }));
+    const dayparts = buildDayparts(hourlyRows, "visits");
+
     const pageMap = new Map();
     const linkMap = new Map();
     for (const event of events) {
@@ -112,31 +140,38 @@ export async function getWebsiteAnalyticsSummary(req, res) {
       }
     }
 
+    const topPages = [...pageMap.values()]
+      .map(({ page, visits: count, uniqueVisitors, totalDurationMs, durationCount }) => ({
+        page,
+        visits: count,
+        uniqueVisitors: uniqueVisitors.size,
+        averageVisitSeconds: durationCount ? Math.round(totalDurationMs / durationCount / 1000) : 0,
+      }))
+      .sort((a, b) => b.visits - a.visits)
+      .slice(0, 10);
+    const dayKeys = lastUtcDays(30);
+    const pageTrends = topPages.slice(0, 5).map(({ page }) => ({
+      page,
+      daily: dayKeys.map((date) => ({ date, visits: pageDaily.get(page)?.get(date) ?? 0 })),
+    }));
+
     return res.status(200).json({
       success: true,
       rangeDays: 30,
+      hourly: hourlyRows,
+      dayparts,
       totals: {
         visits: visits.length,
         uniqueVisitors: uniqueSessions.size,
         averageVisitSeconds: durations.length ? Math.round(durations.reduce((sum, event) => sum + event.durationMs, 0) / durations.length / 1000) : 0,
         linkClicks: linkClicks.length,
       },
-      daily: [...daily.values()]
-        .sort((a, b) => a.date.localeCompare(b.date))
-        .map(({ date, visits: count, uniqueVisitors }) => ({
-          date,
-          visits: count,
-          uniqueVisitors: uniqueVisitors.size,
-        })),
-      topPages: [...pageMap.values()]
-        .map(({ page, visits: count, uniqueVisitors, totalDurationMs, durationCount }) => ({
-          page,
-          visits: count,
-          uniqueVisitors: uniqueVisitors.size,
-          averageVisitSeconds: durationCount ? Math.round(totalDurationMs / durationCount / 1000) : 0,
-        }))
-        .sort((a, b) => b.visits - a.visits)
-        .slice(0, 10),
+      daily: lastUtcDays(30).map((date) => {
+        const row = daily.get(date);
+        return { date, visits: row?.visits ?? 0, uniqueVisitors: row ? row.uniqueVisitors.size : 0, platformClicks: dailyClicks.get(date) ?? 0 };
+      }),
+      topPages,
+      pageTrends,
       platformClicks: [...linkMap.values()]
         .map(({ platformId, url, clicks, uniqueSessions }) => ({
           platformId,

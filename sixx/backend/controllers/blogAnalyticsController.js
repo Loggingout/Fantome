@@ -3,6 +3,7 @@ import { Blog } from "../models/Blog.js";
 import { BlogRead } from "../models/BlogRead.js";
 import { BlogReaction } from "../models/BlogReaction.js";
 import { isProductionAnalyticsSource } from "../utils/analyticsSource.js";
+import { buildDayparts, lastUtcDays } from "../utils/timeOfDay.js";
 
 export async function recordBlogRead(req, res) {
   if (req.user?.role === "admin" || !isProductionAnalyticsSource(req)) return res.status(204).end();
@@ -73,6 +74,77 @@ export async function getBlogAnalytics(_req, res) {
   } catch (error) {
     console.error("getBlogAnalytics error:", error);
     return res.status(500).json({ message: "Unable to retrieve article analytics." });
+  }
+}
+
+const TIMING_RANGE_DAYS = 30;
+
+export async function getBlogTiming(_req, res) {
+  try {
+    const days = lastUtcDays(TIMING_RANGE_DAYS);
+    const start = new Date(`${days[0]}T00:00:00.000Z`);
+    const [result] = await BlogRead.aggregate([
+      { $match: { createdAt: { $gte: start } } },
+      {
+        $facet: {
+          totals: [{ $group: { _id: null, opens: { $sum: 1 }, readTimeMs: { $sum: "$durationMs" } } }],
+          hourly: [{ $group: { _id: { $hour: "$createdAt" }, opens: { $sum: 1 }, readTimeMs: { $sum: "$durationMs" } } }],
+          daily: [{ $group: { _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } }, opens: { $sum: 1 }, readTimeMs: { $sum: "$durationMs" } } }],
+          byArticle: [{ $group: { _id: { post: "$post", day: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } } }, opens: { $sum: 1 } } }],
+        },
+      },
+    ]);
+
+    const totals = result.totals[0] ?? { opens: 0, readTimeMs: 0 };
+    const hourlyByHour = new Map(result.hourly.map((row) => [row._id, row]));
+    const hourly = Array.from({ length: 24 }, (_, hour) => {
+      const row = hourlyByHour.get(hour);
+      return { hour, opens: row?.opens ?? 0, readTimeMs: row?.readTimeMs ?? 0 };
+    });
+    const likeRows = await BlogReaction.aggregate([
+      { $match: { reaction: "like", createdAt: { $gte: start } } },
+      { $group: { _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } }, likes: { $sum: 1 } } },
+    ]);
+    const likesByDate = new Map(likeRows.map((row) => [row._id, row.likes]));
+    const dailyByDate = new Map(result.daily.map((row) => [row._id, row]));
+    const daily = days.map((date) => {
+      const row = dailyByDate.get(date);
+      return { date, opens: row?.opens ?? 0, readTimeMs: row?.readTimeMs ?? 0, likes: likesByDate.get(date) ?? 0 };
+    });
+
+    const articleTotals = new Map();
+    const articleDaily = new Map();
+    for (const row of result.byArticle) {
+      const id = String(row._id.post);
+      articleTotals.set(id, (articleTotals.get(id) ?? 0) + row.opens);
+      const byDay = articleDaily.get(id) ?? new Map();
+      byDay.set(row._id.day, row.opens);
+      articleDaily.set(id, byDay);
+    }
+    const topIds = [...articleTotals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([id]) => id);
+    const titles = new Map((await Blog.find({ _id: { $in: topIds } }).select("title").lean()).map((post) => [String(post._id), post.title]));
+    const articleTrends = topIds.map((id) => ({
+      id,
+      title: titles.get(id) ?? "Untitled",
+      opens: articleTotals.get(id),
+      daily: days.map((date) => ({ date, opens: articleDaily.get(id)?.get(date) ?? 0 })),
+    }));
+
+    return res.status(200).json({
+      rangeDays: TIMING_RANGE_DAYS,
+      totals: {
+        opens: totals.opens,
+        readTimeMs: totals.readTimeMs,
+        averageReadMs: totals.opens ? Math.round(totals.readTimeMs / totals.opens) : 0,
+      },
+      daily,
+      hourly,
+      dayparts: buildDayparts(hourly, "opens"),
+      articleTrends,
+    });
+  } catch (error) {
+    console.error("getBlogTiming error:", error);
+    return res.status(500).json({ message: "Unable to retrieve article timing analytics." });
   }
 }
 

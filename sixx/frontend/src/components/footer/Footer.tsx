@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Logo from "../../assets/fantome.png";
+import { trackPlatformLinkClick } from "../../utils/websiteAnalytics";
 
 export default function Footer() {
   return (
@@ -134,6 +135,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="https://topescortnetwork.com"
+                    onClick={() => trackPlatformLinkClick({ id: "top-escort-network", url: "https://topescortnetwork.com" })}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-red-600"
@@ -144,6 +146,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="https://isittruenews.com"
+                    onClick={() => trackPlatformLinkClick({ id: "isittrue-news", url: "https://isittruenews.com" })}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-red-600"

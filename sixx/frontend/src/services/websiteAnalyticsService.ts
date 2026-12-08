@@ -1,4 +1,5 @@
 import api from "../utils/api";
+import type { AnalyticsDaypart } from "./analyticsTimeOfDay";
 
 export interface WebsiteAnalyticsTotals {
   visits: number;
@@ -9,6 +10,13 @@ export interface WebsiteAnalyticsTotals {
 
 export interface WebsiteAnalyticsDaily {
   date: string;
+  visits: number;
+  uniqueVisitors: number;
+  platformClicks: number;
+}
+
+export interface WebsiteAnalyticsHourly {
+  hour: number;
   visits: number;
   uniqueVisitors: number;
 }
@@ -27,12 +35,20 @@ export interface WebsiteAnalyticsPlatformRow {
   uniqueVisitors: number;
 }
 
+export interface WebsiteAnalyticsPageTrend {
+  page: string;
+  daily: { date: string; visits: number }[];
+}
+
 export interface WebsiteAnalyticsSummary {
   success: boolean;
   rangeDays: number;
   totals: WebsiteAnalyticsTotals;
   daily: WebsiteAnalyticsDaily[];
+  hourly: WebsiteAnalyticsHourly[];
+  dayparts: AnalyticsDaypart[];
   topPages: WebsiteAnalyticsPageRow[];
+  pageTrends: WebsiteAnalyticsPageTrend[];
   platformClicks: WebsiteAnalyticsPlatformRow[];
 }
 

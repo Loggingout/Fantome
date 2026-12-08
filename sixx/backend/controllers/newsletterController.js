@@ -1,7 +1,4 @@
 import { randomBytes } from "node:crypto";
-import { Blog } from "../models/Blog.js";
-import { NewsletterDelivery } from "../models/NewsletterDelivery.js";
-import { NewsletterState } from "../models/NewsletterState.js";
 import { NewsletterSubscriber } from "../models/NewsletterSubscriber.js";
 import emailService from "../services/emailService.js";
 
@@ -37,7 +34,9 @@ export async function subscribeToNewsletter(req, res) {
 
     return res.status(200).json({
       success: true,
-      message: isNewSubscription ? "You’re subscribed to new blog announcements." : "You’re already subscribed.",
+      message: isNewSubscription
+        ? "You’re subscribed to the Fantome Tech Brief and Company Updates."
+        : "You’re already subscribed to the Fantome Tech Brief and Company Updates.",
     });
   } catch (error) {
     console.error("subscribeToNewsletter error:", error);
@@ -54,7 +53,7 @@ export async function unsubscribeFromNewsletter(req, res) {
     );
 
     const message = subscriber
-      ? "You have been unsubscribed from new blog announcements."
+      ? "You have been unsubscribed from the Fantome Tech Brief and Company Updates."
       : "This unsubscribe link is invalid or has already been used.";
     return res
       .status(subscriber ? 200 : 404)
@@ -63,76 +62,5 @@ export async function unsubscribeFromNewsletter(req, res) {
   } catch (error) {
     console.error("unsubscribeFromNewsletter error:", error);
     return res.status(500).type("text/plain").send("Unable to update newsletter preferences.");
-  }
-}
-
-export async function initializeBlogNewsletter() {
-  const state = await NewsletterState.findOneAndUpdate(
-    { key: "blog-post-announcements" },
-    { $setOnInsert: { startedAt: new Date() } },
-    { new: true, upsert: true, setDefaultsOnInsert: true }
-  );
-
-  await Blog.updateMany(
-    {
-      published: true,
-      createdAt: { $lte: state.startedAt },
-      newsletterDispatchedAt: null,
-    },
-    { $set: { newsletterDispatchedAt: state.startedAt } }
-  );
-}
-
-export async function deliverBlogNewsletters() {
-  const pendingPosts = await Blog.find({
-    published: true,
-    newsletterDispatchedAt: null,
-  }).sort({ publishedAt: 1, createdAt: 1 });
-  const subscribers = await NewsletterSubscriber.find({ unsubscribedAt: null }).select("_id email unsubscribeToken");
-
-  for (const post of pendingPosts) {
-    if (subscribers.length === 0) {
-      post.newsletterDispatchedAt = new Date();
-      await post.save();
-      continue;
-    }
-
-    for (const subscriber of subscribers) {
-      try {
-        const delivery = await NewsletterDelivery.findOneAndUpdate(
-          { blogPost: post._id, subscriber: subscriber._id },
-          { $setOnInsert: { status: "pending" } },
-          { new: true, upsert: true, setDefaultsOnInsert: true }
-        );
-        if (delivery.status === "sent") continue;
-
-        await emailService.sendBlogPostNewsletter({
-          to: subscriber.email,
-          post,
-          unsubscribeUrl: emailService.createUnsubscribeUrl(subscriber.unsubscribeToken),
-        });
-
-        await NewsletterDelivery.updateOne(
-          { _id: delivery._id },
-          { $set: { status: "sent", sentAt: new Date(), lastError: "" }, $inc: { attempts: 1 } }
-        );
-      } catch (error) {
-        console.error(`Blog newsletter delivery failed for ${subscriber.email}:`, error.message);
-        await NewsletterDelivery.updateOne(
-          { blogPost: post._id, subscriber: subscriber._id },
-          { $set: { status: "pending", lastError: error.message }, $inc: { attempts: 1 } },
-          { upsert: true }
-        );
-      }
-    }
-
-    const failedDeliveries = await NewsletterDelivery.countDocuments({
-      blogPost: post._id,
-      status: { $ne: "sent" },
-    });
-    if (failedDeliveries === 0) {
-      post.newsletterDispatchedAt = new Date();
-      await post.save();
-    }
   }
 }

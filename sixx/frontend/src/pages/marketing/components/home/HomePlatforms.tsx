@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { platforms } from "../../data/platform.data";
+import { trackPlatformLinkClick } from "../../../../utils/websiteAnalytics";
 
 const fadeUp = {
   hidden: {
@@ -87,6 +88,7 @@ export default function HomePlatforms() {
               description,
               status,
               category,
+              id,
               icon: Icon,
               url,
               external,
@@ -162,6 +164,7 @@ export default function HomePlatforms() {
                 {external ? (
                   <a
                     href={url}
+                    onClick={() => trackPlatformLinkClick({ id, url })}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open ${name}`}
@@ -169,7 +172,7 @@ export default function HomePlatforms() {
                     {content}
                   </a>
                 ) : (
-                  <Link to={url} aria-label={`View ${name}`}>
+                  <Link to={url} aria-label={`View ${name}`} onClick={() => trackPlatformLinkClick({ id, url })}>
                     {content}
                   </Link>
                 )}

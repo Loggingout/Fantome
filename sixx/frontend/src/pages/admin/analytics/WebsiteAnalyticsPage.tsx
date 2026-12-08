@@ -1,8 +1,21 @@
 import { useEffect, useState } from "react";
-import { Activity, Clock, ExternalLink, MousePointerClick, Users } from "lucide-react";
+import { Clock, Eye, MousePointerClick, Users } from "lucide-react";
 
-import PageContainer, { DashCard, SectionHeader, StatCard } from "../../../components/layout/PageContainer";
+import PageContainer, { DashCard, SectionHeader } from "../../../components/layout/PageContainer";
+import GradientStatCard from "../../../components/cards/GradientStatCard";
+import {
+  CHART_COLORS,
+  DaypartDoughnut,
+  DaypartLegend,
+  HourlyBarChart,
+  PAGE_COLORS,
+  TrendChart,
+  formatHour,
+  formatUtcDay,
+} from "../../../components/charts/AnalyticsCharts";
 import { getWebsiteAnalyticsSummary, type WebsiteAnalyticsSummary } from "../../../services/websiteAnalyticsService";
+
+const numberFormat = new Intl.NumberFormat("en-US");
 
 function formatSeconds(seconds: number) {
   if (seconds <= 0) return "0s";
@@ -15,6 +28,7 @@ export default function WebsiteAnalyticsPage() {
   const [summary, setSummary] = useState<WebsiteAnalyticsSummary | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selectedPages, setSelectedPages] = useState<string[] | null>(null);
 
   useEffect(() => {
     let isCurrent = true;
@@ -35,96 +49,114 @@ export default function WebsiteAnalyticsPage() {
     };
   }, []);
 
-  const maxVisits = Math.max(...(summary?.daily ?? []).map((day) => day.visits), 1);
+  const totals = summary?.totals;
+  const daily = summary?.daily ?? [];
+  const pageTrends = summary?.pageTrends ?? [];
+  const activePages = selectedPages ?? pageTrends.slice(0, 3).map((trend) => trend.page);
+  const togglePage = (page: string) => {
+    setSelectedPages(activePages.includes(page) ? activePages.filter((item) => item !== page) : [...activePages, page]);
+  };
+  const hourly = summary?.hourly ?? [];
+  const dayparts = summary?.dayparts ?? [];
+  const peak = hourly.length ? hourly.reduce((best, row) => (row.visits > best.visits ? row : best)) : null;
 
   return (
     <PageContainer>
       <SectionHeader title="Website Analytics" />
-      {error && <p role="alert" className="mb-4 rounded-lg border border-red-900/50 bg-red-950/20 px-4 py-3 text-sm text-red-300">{error}</p>}
+      {error && (
+        <p role="alert" className="mb-4 rounded-lg border border-red-900/50 bg-red-950/20 px-4 py-3 text-sm text-red-300">
+          {error}
+        </p>
+      )}
       {isLoading ? (
         <p role="status" className="text-sm text-neutral-400">Loading website analytics...</p>
       ) : !error && summary ? (
         <div className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard label="Visits" value={String(summary?.totals.visits ?? 0)} sub="Last 30 days" trend={{ value: "live", up: true }} />
-            <StatCard label="Sessions" value={String(summary.totals.uniqueVisitors)} sub="Anonymous browser sessions" />
-            <StatCard label="Avg. time on page" value={formatSeconds(summary?.totals.averageVisitSeconds ?? 0)} sub="Public pages only" trend={{ value: "live", up: true }} />
-            <StatCard label="Platform clicks" value={String(summary?.totals.linkClicks ?? 0)} sub="Outbound links" trend={{ value: "live", up: true }} />
+            <GradientStatCard label="Visits" value={numberFormat.format(totals?.visits ?? 0)} sub="Last 30 days" icon={Eye} tone="rose" />
+            <GradientStatCard label="Sessions" value={numberFormat.format(totals?.uniqueVisitors ?? 0)} sub="Anonymous browser sessions" icon={Users} tone="violet" />
+            <GradientStatCard label="Avg. time on page" value={formatSeconds(totals?.averageVisitSeconds ?? 0)} sub="Public pages only" icon={Clock} tone="sky" />
+            <GradientStatCard label="Platform clicks" value={numberFormat.format(totals?.linkClicks ?? 0)} sub="Outbound links" icon={MousePointerClick} tone="amber" />
           </div>
 
-          <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
-            <DashCard className="gap-5">
+          <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
+            <DashCard className="gap-4">
               <div>
-                <p className="text-xs uppercase tracking-widest text-neutral-500">Daily visits</p>
-                <h3 className="mt-2 text-xl font-semibold text-white">Traffic over the last 30 days</h3>
+                <p className="text-xs uppercase tracking-widest text-neutral-500">Traffic</p>
+                <h3 className="mt-2 text-xl font-semibold text-white">Visits over the last 30 days</h3>
               </div>
-              {(summary?.daily.length ?? 0) === 0 ? (
-                <p className="text-sm text-neutral-500">No public website traffic has been recorded yet.</p>
-              ) : (
-                <div className="space-y-3">
-                  {summary?.daily.map((day) => (
-                    <div key={day.date} className="grid grid-cols-[5.5rem_1fr_3rem] items-center gap-3 text-sm">
-                      <span className="text-neutral-500">{new Date(`${day.date}T00:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
-                      <div className="h-2 overflow-hidden rounded-full bg-neutral-800">
-                        <div className="h-full rounded-full bg-red-600" style={{ width: `${Math.max(4, (day.visits / maxVisits) * 100)}%` }} />
-                      </div>
-                      <span className="text-right text-neutral-300">{day.visits}</span>
-                    </div>
-                  ))}
+              {pageTrends.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {pageTrends.map((trend, index) => {
+                    const isActive = activePages.includes(trend.page);
+                    return (
+                      <button
+                        key={trend.page}
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => togglePage(trend.page)}
+                        className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs transition ${
+                          isActive ? "border-neutral-600 bg-neutral-800 text-white" : "border-neutral-800 text-neutral-500 hover:text-neutral-300"
+                        }`}
+                      >
+                        <span className="h-2 w-2 rounded-full" style={{ backgroundColor: PAGE_COLORS[index % PAGE_COLORS.length] }} />
+                        {trend.page}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
+              <TrendChart
+                labels={daily.map((day) => formatUtcDay(day.date))}
+                series={[
+                  { label: "Visits", data: daily.map((day) => day.visits), color: CHART_COLORS.rose },
+                  { label: "Sessions", data: daily.map((day) => day.uniqueVisitors), color: CHART_COLORS.violet },
+                  { label: "Platform clicks", data: daily.map((day) => day.platformClicks), color: "#14b8a6", fill: false },
+                  ...pageTrends
+                    .map((trend, index) => ({ trend, index }))
+                    .filter(({ trend }) => activePages.includes(trend.page))
+                    .map(({ trend, index }) => ({
+                      label: trend.page,
+                      data: trend.daily.map((day) => day.visits),
+                      color: PAGE_COLORS[index % PAGE_COLORS.length],
+                      fill: false,
+                      dashed: true,
+                    })),
+                ]}
+              />
             </DashCard>
 
             <DashCard className="gap-4">
-              <div className="flex items-center gap-3">
-                <MousePointerClick className="h-5 w-5 text-neutral-400" />
-                <h3 className="text-lg font-semibold text-white">Platform Link Clicks</h3>
+              <div>
+                <p className="text-xs uppercase tracking-widest text-neutral-500">Time of day</p>
+                <h3 className="mt-2 text-xl font-semibold text-white">Visits by daypart (UTC)</h3>
               </div>
-              {(summary?.platformClicks.length ?? 0) === 0 ? (
-                <p className="text-sm text-neutral-500">No platform clicks recorded.</p>
-              ) : (
-                <div className="space-y-3">
-                  {summary?.platformClicks.map((row) => (
-                    <div key={row.platformId} className="rounded-xl border border-neutral-800 bg-neutral-950 p-4">
-                      <div className="flex items-center justify-between gap-4">
-                        <p className="font-medium text-white">{row.platformId}</p>
-                        <span className="text-sm text-neutral-300">{row.clicks} clicks</span>
-                      </div>
-                      <a href={row.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 text-xs text-neutral-500 hover:text-white">
-                        {row.url} <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    </div>
-                  ))}
-                </div>
-              )}
+              <DaypartDoughnut items={dayparts} />
+              <DaypartLegend items={dayparts} unit="visits" />
             </DashCard>
           </div>
 
           <DashCard className="gap-4">
-            <div className="flex items-center gap-3">
-              <Activity className="h-5 w-5 text-neutral-400" />
-              <h3 className="text-lg font-semibold text-white">Top Public Pages</h3>
-            </div>
-            {(summary?.topPages.length ?? 0) === 0 ? (
-              <p className="text-sm text-neutral-500">No page visits recorded.</p>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[42rem] text-left text-sm">
-                  <thead className="border-b border-neutral-800 text-xs uppercase tracking-widest text-neutral-500">
-                    <tr><th className="py-3 pr-4">Page</th><th className="py-3 pr-4">Visits</th><th className="py-3 pr-4">Unique</th><th className="py-3">Avg. time</th></tr>
-                  </thead>
-                  <tbody className="divide-y divide-neutral-800">
-                    {summary?.topPages.map((page) => (
-                      <tr key={page.page}>
-                        <td className="py-3 pr-4 text-white">{page.page}</td>
-                        <td className="py-3 pr-4 text-neutral-300">{page.visits}</td>
-                        <td className="py-3 pr-4 text-neutral-400">{page.uniqueVisitors}</td>
-                        <td className="py-3 text-neutral-400">{formatSeconds(page.averageVisitSeconds)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-xs uppercase tracking-widest text-neutral-500">Hourly</p>
+                <h3 className="mt-2 text-xl font-semibold text-white">Visits by hour of day (UTC)</h3>
               </div>
+              {peak && peak.visits > 0 && (
+                <p className="text-sm text-neutral-400">
+                  Peak hour <span className="font-semibold text-white">{formatHour(peak.hour)}</span> · {numberFormat.format(peak.visits)} visits
+                </p>
+              )}
+            </div>
+            {(totals?.visits ?? 0) === 0 ? (
+              <p className="text-sm text-neutral-500">No public website traffic has been recorded yet.</p>
+            ) : (
+              <HourlyBarChart
+                labels={hourly.map((row) => formatHour(row.hour))}
+                values={hourly.map((row) => row.visits)}
+                label="Visits"
+                color={CHART_COLORS.rose}
+              />
             )}
           </DashCard>
         </div>

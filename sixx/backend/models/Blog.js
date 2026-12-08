@@ -14,7 +14,6 @@ const blogSchema = new mongoose.Schema(
     published: { type: Boolean, default: false },
     scheduledAt: { type: Date, default: null, index: true },
     publishedAt: { type: Date, default: null },
-    newsletterDispatchedAt: { type: Date, default: null },
   },
   { timestamps: true }
 );

@@ -32,7 +32,7 @@ export default function TermsPage() {
 				</PolicySection>
 				<PolicySection id="submissions" title="Submissions and Accounts">
 					<p>When you contact us or submit an application, provide accurate information and only material you have the right to share. Submitting an application does not guarantee an interview, employment, or a response. Information you submit is handled as described in the <Link to="/privacy-policy">Privacy Policy</Link>.</p>
-					<p>You may unsubscribe from newsletter messages using the link in an email.</p>
+					<p>You may unsubscribe from newsletter messages, including the weekly Tech Brief and monthly Company Updates, using the link in any email.</p>
 				</PolicySection>
 				<PolicySection id="external" title="Other Platforms and Links">
 					<p>The website may link to ecosystem platforms and third-party websites. Their content, services, and terms may differ from those of this website. Review the applicable terms and policies before using them.</p>

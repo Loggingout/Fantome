@@ -1,6 +1,6 @@
 import cron from "node-cron";
 import { publishDueBlogPosts } from "../controllers/blogController.js";
-import { deliverBlogNewsletters } from "../controllers/newsletterController.js";
+import { deliverNewsletterDigests } from "./newsletterDigestService.js";
 
 let publisherStarted = false;
 
@@ -14,7 +14,7 @@ export function startBlogPublisher() {
       if (publishedCount > 0) {
         console.log(`✓ Scheduled blog posts published: ${publishedCount}`);
       }
-      await deliverBlogNewsletters();
+      await deliverNewsletterDigests();
     } catch (error) {
       console.error("Scheduled blog publisher error:", error.message);
     }

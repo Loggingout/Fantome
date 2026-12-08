@@ -13,8 +13,8 @@ export default function NewsletterPage() {
   return (
     <div className="min-h-screen bg-neutral-950 text-white">
       <SEOHead
-        title="New Blog Post Emails"
-        description="Subscribe to get an email when Fantome Technologies publishes a new blog article."
+        title="Newsletter"
+        description="Subscribe to the Fantome Tech Brief every Friday and Company Updates once a month."
         path="/newsletter"
       />
 

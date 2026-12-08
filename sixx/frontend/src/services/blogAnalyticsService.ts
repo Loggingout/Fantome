@@ -1,4 +1,5 @@
 import api, { getAuthToken } from "../utils/api";
+import type { AnalyticsDaypart } from "./analyticsTimeOfDay";
 
 export interface BlogAnalyticsRow {
   id: string;
@@ -14,6 +15,46 @@ export interface BlogAnalyticsRow {
 
 export async function getBlogAnalytics(): Promise<BlogAnalyticsRow[]> {
   const response = await api.get<BlogAnalyticsRow[]>("/admin/blog-analytics");
+  return response.data;
+}
+
+export interface BlogTimingTotals {
+  opens: number;
+  readTimeMs: number;
+  averageReadMs: number;
+}
+
+export interface BlogTimingDaily {
+  date: string;
+  opens: number;
+  readTimeMs: number;
+  likes: number;
+}
+
+export interface BlogTimingHourly {
+  hour: number;
+  opens: number;
+  readTimeMs: number;
+}
+
+export interface BlogTimingArticleTrend {
+  id: string;
+  title: string;
+  opens: number;
+  daily: { date: string; opens: number }[];
+}
+
+export interface BlogTimingSummary {
+  rangeDays: number;
+  totals: BlogTimingTotals;
+  daily: BlogTimingDaily[];
+  hourly: BlogTimingHourly[];
+  dayparts: AnalyticsDaypart[];
+  articleTrends: BlogTimingArticleTrend[];
+}
+
+export async function getBlogTiming(): Promise<BlogTimingSummary> {
+  const response = await api.get<BlogTimingSummary>("/admin/blog-analytics/timing");
   return response.data;
 }
 

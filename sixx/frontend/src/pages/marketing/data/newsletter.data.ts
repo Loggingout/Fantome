@@ -7,36 +7,36 @@ import {
 
 export const newsletterHero = {
   eyebrow: "The Fantome Technologies Newsletter",
-  title: "New Blog Posts, Delivered",
+  title: "Two Emails, Set Schedules",
   description:
-    "Get an email when Fantome Technologies publishes a new article. No unrelated marketing or company announcements.",
+    "A weekly technology brief every Friday and a monthly company update once a month. Nothing else is sent.",
 };
 
 export const newsletterIntro = {
-  eyebrow: "Why Subscribe",
-  title: "Only When We Publish",
+  eyebrow: "How It Works",
+  title: "Weekly Brief, Monthly Updates",
   description:
-    "Subscribe once and we’ll send a concise update when a new blog post goes live.",
+    "The Fantome Tech Brief arrives every Friday. Company Updates arrive once per month. One subscription covers both.",
 };
 
 export const newsletterHighlights = [
   {
     icon: Sparkles,
-    title: "New Articles",
+    title: "Weekly Tech Brief",
     text:
-      "A short email whenever a new Fantome Technologies blog article is published.",
+      "Every Friday: top technology stories, industry trends, AI developments, cybersecurity news, and notable software releases.",
   },
   {
     icon: Newspaper,
-    title: "The Article",
+    title: "Monthly Company Updates",
     text:
-      "Each update links directly to the full post on our website.",
+      "Once a month: new products, feature releases, company milestones, case studies, and recent blog articles.",
   },
   {
     icon: Lightbulb,
     title: "No Extra Campaigns",
     text:
-      "Your address is used for new blog-post notifications only.",
+      "Your address is used only for the Tech Brief and Company Updates.",
   },
   {
     icon: Bell,
@@ -50,7 +50,7 @@ export const newsletterSignup = {
   eyebrow: "Stay Connected",
   title: "Join the Newsletter",
   description:
-    "Enter your email to receive an update only when a new blog post is published.",
+    "Enter your email to receive the Fantome Tech Brief each week and Company Updates each month.",
   emailLabel: "Email Address",
   emailPlaceholder: "you@example.com",
   buttonLabel: "Subscribe",
@@ -60,22 +60,22 @@ export const newsletterFaqs = [
   {
     question: "What will I receive?",
     answer:
-      "You’ll receive an email when a new Fantome Technologies blog post is published or a platform’s status changes.",
+      "A weekly Fantome Tech Brief every Friday and a Company Updates email once per month.",
   },
   {
     question: "How often will emails be sent?",
     answer:
-      "Only when a new article is published. There is no fixed schedule.",
+      "The Fantome Tech Brief goes out every Friday, and Company Updates go out once a month.",
   },
   {
     question: "Can I unsubscribe?",
     answer:
-      "Yes. Every blog announcement includes an unsubscribe link.",
+      "Yes. Every email includes an unsubscribe link.",
   },
   {
     question: "Will my email be used for unrelated marketing?",
     answer:
-      "No. Your email is used only for new blog-post notifications.",
+      "No. Your email is used only for the Tech Brief and Company Updates.",
   },
 ];
 
@@ -83,5 +83,5 @@ export const newsletterClosing = {
   eyebrow: "Stay In The Loop",
   title: "Keep Building With Us",
   description:
-    "Subscribe for the next article, and unsubscribe whenever you like.",
+    "Subscribe for the weekly brief and monthly updates, and unsubscribe whenever you like.",
 };

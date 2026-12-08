@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
 				</PolicySection>
 				<PolicySection id="use" title="How We Use Information">
 					<p>Information is used to operate and improve the website, respond to inquiries, review applications, manage staff accounts, send requested updates, measure website activity, protect the website, and address legal or operational requirements.</p>
-					<p>Newsletter subscribers may receive blog and platform-status updates. Newsletter messages include an unsubscribe link.</p>
+					<p>Newsletter subscribers receive the weekly Fantome Tech Brief every Friday and monthly Company Updates. Newsletter messages include an unsubscribe link.</p>
 				</PolicySection>
 				<PolicySection id="sharing" title="Sharing and Service Providers">
 					<p>Information may be processed by providers that help host the website, store data, deliver email, or operate related infrastructure. It may also be disclosed where required by law, to protect rights and safety, or in connection with a business transaction. External links lead to services with their own privacy practices.</p>

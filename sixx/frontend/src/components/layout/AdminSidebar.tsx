@@ -127,7 +127,7 @@ const BOTTOM_ITEMS: NavItem[] = [
       { label: "Delete Employee", path: "/admin/settings/delete-employee" },
       { label: "Manage Roles", path: "/admin/settings/manage-roles" },
       { label: "System Preferences", path: "/admin/settings/system" },
-      { label: "Newsletter Settings", path: "/" },
+      { label: "Newsletter Settings", path: "/admin/newsletter/settings" },
       { label: "Fire Employee", path: "/" },
     ],
   },
