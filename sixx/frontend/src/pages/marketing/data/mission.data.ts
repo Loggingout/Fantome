@@ -1,3 +1,4 @@
+
 import {
   Code2,
   Users,
@@ -8,83 +9,82 @@ import {
 
 export const missionHero = {
   eyebrow: "The Mission",
-  title: "Build for the Consumer",
+  title: "Technology Should Move People Forward",
   description:
-    "Fantome Technologies exists to build, operate, and grow technology around the people who use it.",
+    "Fantome Technologies exists to create meaningful technology, operate products with purpose, and build opportunities that extend beyond the platforms themselves.",
 };
 
 export const missionStatement = {
   eyebrow: "Our Mission",
-  title:
-    "Build for the Consumer. Scale for the Consumer. Listen to the Consumer.",
+  title: "Create Technology With Purpose.",
   description:
-    "We believe technology should be built with the people using it in mind. That means creating products around real needs, operating them ourselves, learning from the people who use them, and continuously improving what we build.",
+    "We believe technology should make a meaningful difference in people's lives. That means understanding real-world needs, creating products with intention, taking responsibility for the experiences we provide, and continuously improving what we put into the world.",
 };
 
 export const missionPrinciples = [
   {
     icon: Code2,
-    title: "Build for the Consumer",
+    title: "Purpose Over Complexity",
     text:
-      "We build products around the people who use them, focusing on practical experiences, real needs, and technology that has a purpose.",
+      "Technology should solve problems, create useful experiences, and serve a clear purpose. We focus on building products that provide value rather than adding complexity for its own sake.",
     tag: "01",
   },
   {
     icon: Layers3,
-    title: "Scale for the Consumer",
+    title: "Built to Evolve",
     text:
-      "We develop our products and infrastructure with growth in mind so the ecosystem can continue to evolve as the people using it grow with us.",
+      "Good technology should have room to grow. We develop our products and infrastructure with the flexibility to improve, adapt, and meet changing needs over time.",
     tag: "02",
   },
   {
     icon: Users,
-    title: "Listen to the Consumer",
+    title: "People Matter",
     text:
-      "Feedback and real-world experiences help shape how our products develop, allowing us to learn and make informed improvements.",
+      "The people using, developing, and supporting our products all matter. Their experiences, feedback, and perspectives help us make better decisions and create stronger technology.",
     tag: "03",
   },
   {
     icon: Globe2,
-    title: "Build for the Long Term",
+    title: "Think Beyond Today",
     text:
-      "We are building an ecosystem designed to develop over time, with products, infrastructure, and people contributing to a larger technology direction.",
+      "We take a long-term approach to what we build. Every product, improvement, and opportunity contributes to a larger vision for the company and its technology ecosystem.",
     tag: "04",
   },
 ];
 
 export const missionEcosystem = {
   eyebrow: "Mission in Practice",
-  title: "The Mission Lives Inside the Ecosystem",
+  title: "Turning Ideas Into Something Real",
   description:
-    "Our mission influences what we build and how we build it. The Fantome Technologies ecosystem brings together products, platforms, infrastructure, and people around a shared direction.",
+    "Our mission is reflected in the products we create, the platforms we operate, and the systems that support them. The Fantome Technologies ecosystem gives us the opportunity to develop ideas into practical technology and improve them through real-world use.",
   points: [
     {
       icon: Building2,
-      title: "Build Within the Ecosystem",
+      title: "Create With Purpose",
       text:
-        "We develop and operate products within an ecosystem that allows us to learn from what we build and improve the systems supporting it.",
+        "We develop and operate our own products, giving us the responsibility and opportunity to shape their direction, experiences, and continued development.",
     },
     {
       icon: Layers3,
-      title: "Connect the Pieces",
+      title: "Build a Connected Future",
       text:
-        "Products, platforms, infrastructure, and people each contribute to a broader technology ecosystem rather than existing as isolated efforts.",
+        "Our platforms and infrastructure contribute to a broader ecosystem where technology can develop, complement other products, and create new opportunities over time.",
     },
   ],
 };
 
 export const missionPeople = {
   eyebrow: "Mission & People",
-  title: "Technology Is Built by People",
+  title: "Progress Takes People",
   description:
-    "Our mission extends beyond the products themselves. We want the ecosystem to create opportunities for people who want to contribute to the technology, security, development, and operations behind it.",
+    "Technology doesn't move forward on its own. It takes people with different experiences, skills, perspectives, and ambitions working together to turn ideas into something meaningful.",
   supportingText:
-    "As the ecosystem grows, so does the opportunity to bring more people into the work behind it, from experienced professionals and seniors to college graduates and people passionate about technology and security.",
+    "As Fantome Technologies grows, we want to create opportunities for experienced professionals, senior talent, college graduates, and people with a genuine passion for technology, security, development, and operations. We believe determination, curiosity, and the willingness to learn should have a place alongside experience.",
 };
 
 export const missionClosing = {
   eyebrow: "The Road Ahead",
-  title: "Keep Building. Keep Listening. Keep Growing.",
+  title: "There's More Ahead.",
   description:
-    "The mission is ongoing. Every product, platform, improvement, and lesson contributes to the direction we are building toward.",
+    "We're still building, still learning, and still finding new ways to move forward. Our focus remains on creating meaningful products, developing opportunities, and building an ecosystem with room to grow.",
 };

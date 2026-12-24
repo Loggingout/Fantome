@@ -1,6 +1,9 @@
+
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+
+import MissionImage from "../../../../assets/UpsideDown.jpg";
 
 const fadeUp = {
   hidden: {
@@ -17,75 +20,121 @@ const fadeUp = {
   },
 };
 
+const missionPrinciples = [
+  "Build for the Consumer.",
+  "Scale for the Consumer.",
+  "Listen to the Consumer.",
+];
+
 export default function HomeMission() {
   return (
-    <section className="max-w-6xl mx-auto px-6 py-20">
-      <motion.div
-        className="
-          relative
-          overflow-hidden
-          rounded-3xl
-          border
-          border-neutral-800
-          bg-neutral-900
-          px-8
-          py-12
-          sm:px-12
-          sm:py-14
-        "
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={fadeUp}
-      >
-        <div className="max-w-4xl">
-          <span className="text-xs tracking-widest uppercase text-neutral-500">
-            Our Mission
-          </span>
+    <section className="relative isolate w-full overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <img
+          src={MissionImage}
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full scale-105 object-cover blur-[2px]"
+        />
 
-          <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-white">
-            Build for the Consumer.
-            <br />
-            <span className="text-neutral-400">
-              Scale for the Consumer.
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/75" />
+
+        {/* Subtle Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-b from-neutral-950/30 via-transparent to-neutral-950/50" />
+      </div>
+
+      {/* Mission Content */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+        <motion.div
+          className="
+            relative
+            overflow-hidden
+            rounded-2xl
+            border
+            border-white/10
+            bg-neutral-950/35
+            px-5
+            py-10
+            backdrop-blur-sm
+            sm:rounded-3xl
+            sm:px-10
+            sm:py-12
+            md:px-12
+            md:py-14
+          "
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeUp}
+        >
+          <div className="relative z-10 max-w-4xl">
+            <span className="text-xs uppercase tracking-widest text-neutral-400">
+              Our Mission
             </span>
-            <br />
-            Listen to the Consumer.
-          </h2>
 
-          <p className="mt-6 max-w-3xl text-sm sm:text-base leading-relaxed text-neutral-400">
-            The people who use our products help shape them. We build within
-            our own ecosystem, operate what we create, learn from the people
-            using it, and continue improving what comes next.
-          </p>
+            <h2 className="mt-3 text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-5xl">
+              Technology Should Move People{" "}
+              <span className="text-neutral-400">Forward.</span>
+            </h2>
 
-          <Link
-            to="/the-mission"
-            className="
-              mt-8
-              inline-flex
-              items-center
-              gap-2
-              rounded-xl
-              border
-              border-neutral-700
-              bg-neutral-800
-              px-5
-              py-3
-              text-sm
-              font-medium
-              text-white
-              transition-all
-              duration-300
-              hover:border-neutral-600
-              hover:bg-neutral-700
-            "
-          >
-            Read the Mission
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </motion.div>
+            <p className="mt-5 max-w-3xl text-sm leading-relaxed text-neutral-300 sm:mt-6 sm:text-base">
+              We believe meaningful technology starts with understanding the
+              people it serves. Our responsibility extends beyond launching
+              products. It means creating experiences people can rely on,
+              maintaining what we've built, and making thoughtful decisions
+              about what comes next.
+            </p>
+
+            <div className="mt-8 grid grid-cols-1 gap-3 border-t border-white/15 pt-6 sm:grid-cols-3 sm:gap-4">
+              {missionPrinciples.map((principle, index) => (
+                <div key={principle} className="min-w-0">
+                  <span className="text-xs font-medium text-neutral-500">
+                    0{index + 1}
+                  </span>
+
+                  <p className="mt-2 text-sm font-medium leading-relaxed text-neutral-200 sm:text-base">
+                    {principle}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <Link
+              to="/the-mission"
+              className="
+                mt-8
+                inline-flex
+                min-h-11
+                items-center
+                justify-center
+                gap-2
+                rounded-xl
+                border
+                border-white/15
+                bg-white/10
+                px-5
+                py-3
+                text-sm
+                font-medium
+                text-white
+                transition-all
+                duration-300
+                hover:border-white/30
+                hover:bg-white/15
+                focus-visible:outline
+                focus-visible:outline-2
+                focus-visible:outline-offset-4
+                focus-visible:outline-neutral-300
+              "
+            >
+              Discover Our Mission
+              <ArrowUpRight className="h-4 w-4 shrink-0" />
+            </Link>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }

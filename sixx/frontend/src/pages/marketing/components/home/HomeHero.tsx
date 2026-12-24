@@ -1,9 +1,10 @@
+
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import Navbar from "../../../../components/header/Navbar";
-import HeroImage from "../../../../assets/dashboard-display.png";
+import HeroImage from "../../../../assets/vibrations.jpg";
 import { homepageHero } from "../../data/homepage.data";
 
 const heroVariants = {
@@ -25,6 +26,7 @@ const heroVariants = {
 export default function HomeHero() {
   return (
     <section className="relative min-h-screen overflow-hidden">
+      {/* Background */}
       <div className="absolute inset-0 blur-[2px]">
         <img
           src={HeroImage}
@@ -36,14 +38,18 @@ export default function HomeHero() {
         <div className="absolute inset-0 bg-black/60" />
       </div>
 
+      {/* Grid Overlay */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(139,92,246,0.1)_1px,transparent_1px),linear-gradient(to_bottom,rgba(139,92,246,0.1)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
+      {/* Navigation */}
       <div className="relative z-20">
         <Navbar />
       </div>
 
+      {/* Hero Content */}
       <div className="relative z-10 flex min-h-screen items-center justify-center px-6 pt-20">
         <div className="max-w-5xl text-center">
+          {/* Eyebrow */}
           <motion.span
             className="
               inline-flex
@@ -69,6 +75,7 @@ export default function HomeHero() {
             {homepageHero.eyebrow}
           </motion.span>
 
+          {/* Heading */}
           <motion.h1
             className="
               mt-6
@@ -84,12 +91,13 @@ export default function HomeHero() {
             initial="hidden"
             animate="visible"
           >
-            Building Technology{" "}
+            {homepageHero.title}{" "}
             <span className="bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent">
-              for the Consumer
+              {homepageHero.highlightedTitle}
             </span>
           </motion.h1>
 
+          {/* Description */}
           <motion.p
             className="
               mx-auto
@@ -108,6 +116,7 @@ export default function HomeHero() {
             {homepageHero.description}
           </motion.p>
 
+          {/* Actions */}
           <motion.div
             className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
             variants={heroVariants}

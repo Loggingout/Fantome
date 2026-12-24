@@ -1,3 +1,4 @@
+
 import {
   Building2,
   Layers3,
@@ -6,43 +7,44 @@ import {
 
 export const homepageHero = {
   eyebrow: "Fantome Technologies",
-  title: "Building Technology for the Consumer",
+  title: "Technology Across Industries.",
+  highlightedTitle: "Built for What's Next.",
   description:
-    "We build, operate, and scale technology products within our own ecosystem — listening to the people who use them and building for what comes next.",
+    "An independent technology company developing and operating its own ecosystem of platforms across entertainment and aviation. Two distinct industries, one growing portfolio of technology.",
   primaryAction: {
-    label: "Explore the Ecosystem",
+    label: "Explore Our Ecosystem",
     href: "/ecosystem",
   },
   secondaryAction: {
-    label: "View Our Platforms",
-    href: "/platforms",
+    label: "Discover Our Company",
+    href: "/about",
   },
 };
 
 export const homepageIntro = {
-  eyebrow: "What We Do",
-  title: "An Ecosystem Built Around the Consumer",
+  eyebrow: "Our Ecosystem",
+  title: "Different Industries. One Technology Company.",
   description:
-    "Fantome Technologies develops and operates products, platforms, infrastructure, and technology within its own ecosystem. We build with long-term growth in mind while continuously learning from the people who use what we create.",
+    "Fantome Technologies brings together specialized platforms under one company. Our current focus spans entertainment and aviation, with each area serving its own audience, industry, and purpose.",
 };
 
 export const homepageAreas = [
   {
     icon: Building2,
-    title: "Build",
+    title: "Entertainment",
     text:
-      "Develop products and platforms around real needs, practical experiences, and the people who use them.",
+      "Platforms and experiences designed for the entertainment industry, bringing people, communities, and digital experiences together.",
   },
   {
     icon: Layers3,
-    title: "Operate",
+    title: "Aviation",
     text:
-      "Maintain the technology, infrastructure, and systems behind our ecosystem so our products can continue to evolve.",
+      "Technology and platforms serving aviation, with a focus on improving industry processes and creating more connected experiences.",
   },
   {
     icon: Globe2,
-    title: "Scale",
+    title: "Our Growing Ecosystem",
     text:
-      "Build with growth in mind and work toward an ecosystem capable of serving a broader audience over time.",
+      "An expanding portfolio of in-house technology. As Fantome Technologies evolves, new industries and opportunities can become part of the ecosystem.",
   },
 ];

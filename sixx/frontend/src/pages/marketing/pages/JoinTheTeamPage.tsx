@@ -72,10 +72,10 @@ export default function JoinTheTeamPage() {
 
       <main>
         <JoinTheTeamHero />
-        <JoinTheTeamIntro />
+        {/* <JoinTheTeamIntro /> 
         <JoinTheTeamOpportunities />
         <JoinTheTeamValues />
-        <JoinTheTeamContribution />
+        <JoinTheTeamContribution />*/}
         <JoinTheTeamCTA />
       </main>
 

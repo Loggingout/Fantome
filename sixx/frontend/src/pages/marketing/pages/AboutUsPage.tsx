@@ -75,9 +75,9 @@ export default function AboutUsPage() {
 
         <AboutInfoGrid />
 
-        <AboutCompanySection />
+        {/**<AboutCompanySection />*/}
 
-        <AboutValues />
+        {/**<AboutValues />*/}
 
         <AboutTrustSection />
 

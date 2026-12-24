@@ -25,6 +25,7 @@ import TermsPage from "./pages/shared/TermsPage";
 import DataProtectionPolicy from "./pages/shared/DataProtectionPolicy";
 import AviationPage from "./pages/marketing/pages/AviationPage";
 import EntertainmentPage from "./pages/marketing/pages/EntertainmentPage";
+import AdvertiseWithUsPage from "./pages/marketing/components/company/advertisement/AdvertiseWithUsPage";
 
 // Auth
 import LoginPage from "./pages/auth/LoginPage";
@@ -123,6 +124,7 @@ function App() {
         <Route path="/data-protection" element={<DataProtectionPolicy />} />
         <Route path="/aviation" element={<AviationPage />} />
         <Route path="/entertainment" element={<EntertainmentPage />} />
+        <Route path="/advertise-with-us" element={<AdvertiseWithUsPage />} />
 
         {/* ============================
             ADMIN ROUTES (Protected)

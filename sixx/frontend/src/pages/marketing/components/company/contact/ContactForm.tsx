@@ -189,9 +189,8 @@ export default function ContactForm() {
                 <option value="" disabled>
                   Select an inquiry type
                 </option>
-
-                <option value="general">General Inquiry</option>
-                <option value="business">Business & Partnerships</option>
+                {/* <option value="general">Advertisement Inquiry</option> */}
+                <option value="business">Partner Opportunities</option>
                 <option value="platform">Platform Support</option>
                 <option value="careers">Careers & Opportunities</option>
               </select>

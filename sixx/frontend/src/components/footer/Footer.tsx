@@ -77,6 +77,11 @@ export default function Footer() {
               <h4 className="font-semibold text-gray-900 mb-3">Ecosystem</h4>
               <ul className="space-y-2 text-gray-600">
                 <li>
+                  {/*<Link to="/advertise-with-us" className="hover:text-red-600">
+                    Advertise With Us
+                  </Link>*/}
+                </li>
+                <li>
                   <Link to="/aviation" className="hover:text-red-600">
                     Aviation
                   </Link>
@@ -86,13 +91,6 @@ export default function Footer() {
                     Entertainment
                   </Link>
                 </li>
-                {/** 
-                <li>
-                  <Link to="/" className="hover:text-red-600">
-                    Advertise With Us
-                  </Link>
-                </li>
-                */}
                 <li>
                   <Link to="/status" className="hover:text-red-600">
                     Status

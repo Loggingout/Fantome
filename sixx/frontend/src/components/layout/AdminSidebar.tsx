@@ -34,15 +34,6 @@ const NAV_ITEMS: NavItem[] = [
     path: "/admin",
   },
   {
-    label: "Applications",
-    icon: FileUser ,
-    children: [
-      { label: "Application submissions", path: "/" },
-      { label: "Application reviews", path: "/" },
-      
-    ],
-  },
-  {
     label: "Analytics",
     icon: ChartPie ,
     children: [

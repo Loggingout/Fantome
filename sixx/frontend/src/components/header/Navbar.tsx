@@ -49,6 +49,7 @@ export default function Navbar({
   ];
 
   const moreItems: NavbarItem[] = [
+    /**{ label: "Advertise With Us", to: "/advertise-with-us" },*/
     { label: "Blog", to: "/blog" },
     { label: "Donations", to: "/donations" },
     { label: "Contact", to: "/contact" },
